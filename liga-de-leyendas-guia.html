@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Grieta — Guía informativa de League of Legends</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void: #0b0f14;
+    --deep: #0f1a1e;
+    --panel: #121e23;
+    --river: #35e0c4;
+    --river-dim: #1c6e60;
+    --gold: #e3b155;
+    --gold-dim: #7a5f30;
+    --blood: #c0483f;
+    --ink: #e8f0ee;
+    --ink-dim: #90a5a3;
+    --line: rgba(53,224,196,0.14);
+    --display: 'Cinzel', serif;
+    --body: 'Work Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{margin:0; padding:0; box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--river); color:var(--void);}
+
+  /* ---------- background river signature ---------- */
+  .river-svg{
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    z-index:0; pointer-events:none; opacity:0.5;
+  }
+  .river-path{
+    fill:none;
+    stroke:var(--river);
+    stroke-width:1.4;
+    stroke-opacity:0.35;
+    filter:drop-shadow(0 0 6px rgba(53,224,196,0.35));
+  }
+  .river-glow{
+    fill:none;
+    stroke:var(--river);
+    stroke-width:5;
+    stroke-opacity:0.08;
+    filter:blur(4px);
+  }
+  .spark{
+    fill:var(--river);
+    filter:drop-shadow(0 0 4px var(--river));
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 5vw;
+    background:linear-gradient(to bottom, rgba(11,15,20,0.92), transparent);
+    backdrop-filter:blur(2px);
+  }
+  .brand{
+    font-family:var(--display);
+    font-weight:700;
+    letter-spacing:0.14em;
+    font-size:15px;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+  .brand span{color:var(--river);}
+  .navlinks{
+    display:flex; gap:34px;
+    font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    font-weight:500; color:var(--ink-dim);
+  }
+  .navlinks a{text-decoration:none; transition:color 0.25s;}
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--river);}
+
+  main{position:relative; z-index:1;}
+  section{padding:130px 5vw; position:relative;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--river);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:''; width:26px; height:1px; background:var(--river);
+  }
+
+  h1,h2,h3{font-family:var(--display); letter-spacing:0.01em;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:110px;
+  }
+  .hero-top{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.3em;
+    color:var(--gold); text-transform:uppercase; margin-bottom:28px;
+  }
+  .hero h1{
+    font-size:clamp(48px, 9vw, 122px);
+    font-weight:900;
+    line-height:0.94;
+    color:var(--ink);
+    text-shadow:0 0 40px rgba(53,224,196,0.18);
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--river);
+    text-shadow:none;
+  }
+  .hero-sub{
+    max-width:560px;
+    margin-top:28px;
+    font-size:17px;
+    color:var(--ink-dim);
+  }
+  .hero-stats{
+    display:flex; gap:56px; margin-top:64px; flex-wrap:wrap;
+  }
+  .hero-stat b{
+    display:block; font-family:var(--display); font-size:30px; color:var(--gold);
+  }
+  .hero-stat span{
+    font-size:12px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.1em;
+  }
+  .scroll-cue{
+    position:absolute; bottom:44px; left:5vw;
+    font-family:var(--mono); font-size:11px; color:var(--ink-dim);
+    letter-spacing:0.15em; text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue::after{
+    content:''; width:1px; height:34px; background:linear-gradient(var(--river), transparent);
+    animation:pulse-line 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse-line{ 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+  /* ---------- intro ---------- */
+  .intro{
+    border-top:1px solid var(--line);
+  }
+  .intro-grid{
+    display:grid; grid-template-columns:1fr 1.3fr; gap:70px;
+  }
+  .intro h2{ font-size:clamp(30px,4vw,44px); color:var(--ink); max-width:420px;}
+  .intro p{ color:var(--ink-dim); font-size:16px; margin-bottom:18px; max-width:560px;}
+  .intro p strong{color:var(--ink); font-weight:600;}
+
+  /* ---------- roles ---------- */
+  .roles{ border-top:1px solid var(--line); background:linear-gradient(180deg, transparent, rgba(53,224,196,0.02)); }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:60px; flex-wrap:wrap;}
+  .section-head h2{ font-size:clamp(30px,4vw,44px); }
+  .section-head p{ color:var(--ink-dim); max-width:380px; font-size:15px; }
+
+  .role-grid{
+    display:grid; grid-template-columns:repeat(5, 1fr); gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .role-card{
+    background:var(--void);
+    padding:30px 22px;
+    min-height:280px;
+    display:flex; flex-direction:column;
+    justify-content:space-between;
+    transition:background 0.35s;
+  }
+  .role-card:hover{ background:var(--panel); }
+  .role-num{ font-family:var(--mono); font-size:11px; color:var(--river-dim); }
+  .role-icon{ width:34px; height:34px; margin:18px 0; }
+  .role-card h3{ font-size:19px; color:var(--gold); margin-bottom:10px; font-weight:700;}
+  .role-card p{ font-size:13px; color:var(--ink-dim); }
+  .role-lane{
+    font-family:var(--mono); font-size:10px; color:var(--river);
+    text-transform:uppercase; letter-spacing:0.1em; margin-top:16px;
+  }
+
+  /* ---------- map / objectives ---------- */
+  .map-section{ border-top:1px solid var(--line); }
+  .map-layout{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:80px; align-items:start;}
+  .map-svg-wrap{ position:sticky; top:120px; }
+  .obj-list{ display:flex; flex-direction:column; }
+  .obj-row{
+    display:grid; grid-template-columns:70px 1fr;
+    gap:24px;
+    padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .obj-row:last-child{ border-bottom:1px solid var(--line); }
+  .obj-time{ font-family:var(--mono); font-size:12px; color:var(--river); padding-top:3px;}
+  .obj-row h3{ font-size:19px; color:var(--ink); margin-bottom:6px; font-weight:700;}
+  .obj-row p{ font-size:14px; color:var(--ink-dim); max-width:480px;}
+
+  /* ---------- ranked ladder ---------- */
+  .ranked{ border-top:1px solid var(--line); }
+  .ladder{ display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  .rank-row{
+    display:grid; grid-template-columns:50px 200px 1fr 90px;
+    align-items:center;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+    transition:padding-left 0.3s;
+  }
+  .rank-row:hover{ padding-left:14px; background:rgba(53,224,196,0.03); }
+  .rank-idx{ font-family:var(--mono); color:var(--ink-dim); font-size:12px;}
+  .rank-name{ font-family:var(--display); font-weight:700; color:var(--gold); letter-spacing:0.03em;}
+  .rank-desc{ color:var(--ink-dim); font-size:13px; padding-right:20px;}
+  .rank-bar{ height:4px; background:var(--panel); border-radius:2px; overflow:hidden; }
+  .rank-bar i{ display:block; height:100%; background:linear-gradient(90deg, var(--river-dim), var(--river)); }
+
+  /* ---------- facts ---------- */
+  .facts{ border-top:1px solid var(--line); }
+  .fact-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:50px;}
+  .fact-card{ background:var(--void); padding:32px 26px; }
+  .fact-card b{ display:block; font-family:var(--display); font-size:15px; color:var(--river); margin-bottom:10px;}
+  .fact-card p{ font-size:14px; color:var(--ink-dim); }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:50px 5vw;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--mono); font-size:12px; color:var(--ink-dim);
+    flex-wrap:wrap; gap:12px;
+  }
+
+  @media (max-width:860px){
+    .intro-grid, .map-layout{ grid-template-columns:1fr; gap:36px;}
+    .role-grid{ grid-template-columns:repeat(2,1fr); }
+    .fact-grid{ grid-template-columns:1fr; }
+    .map-svg-wrap{ position:static; }
+    .rank-row{ grid-template-columns:36px 1fr; row-gap:6px;}
+    .rank-desc{ grid-column:2/3; }
+    .rank-bar{ display:none; }
+    section{ padding:90px 6vw; }
+    .navlinks{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="river-svg" viewBox="0 0 1000 3400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path class="river-glow" d="M -50 120 C 250 260, 150 420, 480 560 S 850 820, 500 1050 S 120 1300, 520 1520 S 950 1780, 480 2020 S 80 2260, 520 2520 S 900 2760, 460 3020 S 100 3260, 480 3450"/>
+  <path class="river-path" d="M -50 120 C 250 260, 150 420, 480 560 S 850 820, 500 1050 S 120 1300, 520 1520 S 950 1780, 480 2020 S 80 2260, 520 2520 S 900 2760, 460 3020 S 100 3260, 480 3450"/>
+  <circle class="spark" cx="480" cy="560" r="3"><animate attributeName="opacity" values="0.2;1;0.2" dur="3.4s" repeatCount="indefinite"/></circle>
+  <circle class="spark" cx="500" cy="1050" r="2.4"><animate attributeName="opacity" values="1;0.2;1" dur="2.8s" repeatCount="indefinite"/></circle>
+  <circle class="spark" cx="520" cy="1520" r="3"><animate attributeName="opacity" values="0.2;1;0.2" dur="4s" repeatCount="indefinite"/></circle>
+  <circle class="spark" cx="480" cy="2020" r="2.2"><animate attributeName="opacity" values="1;0.3;1" dur="3.1s" repeatCount="indefinite"/></circle>
+  <circle class="spark" cx="520" cy="2520" r="3"><animate attributeName="opacity" values="0.2;1;0.2" dur="3.7s" repeatCount="indefinite"/></circle>
+</svg>
+
+<nav>
+  <div class="brand">LA <span>GRIETA</span> · GUÍA</div>
+  <div class="navlinks">
+    <a href="#intro">El juego</a>
+    <a href="#roles">Roles</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#ranked">Clasificación</a>
+    <a href="#datos">Datos</a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-top">Guía informativa — no oficial</div>
+    <h1>LEAGUE<br>OF <em>LEGENDS</em></h1>
+    <p class="hero-sub">Un vistazo claro y directo al MOBA que definió el género: cómo se juega, quién hace qué en el equipo, qué se pelea sobre el mapa y cómo funciona la escalera competitiva.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>5 v 5</b><span>Jugadores por partida</span></div>
+      <div class="hero-stat"><b>2009</b><span>Año de lanzamiento</span></div>
+      <div class="hero-stat"><b>160+</b><span>Campeones jugables</span></div>
+      <div class="hero-stat"><b>3</b><span>Carriles principales</span></div>
+    </div>
+    <div class="scroll-cue">Desplázate</div>
+  </section>
+
+  <section class="intro" id="intro">
+    <div class="intro-grid">
+      <div>
+        <div class="eyebrow">Lo esencial</div>
+        <h2>¿Qué es League of Legends?</h2>
+      </div>
+      <div>
+        <p><strong>League of Legends (LoL)</strong> es un videojuego del género MOBA (arena de batalla multijugador en línea), desarrollado por Riot Games. Dos equipos de cinco jugadores compiten en un mismo mapa, cada uno controlando a un único personaje llamado <strong>campeón</strong>, con el objetivo de destruir la estructura principal del equipo rival: el <strong>Nexo</strong>.</p>
+        <p>Cada partida empieza desde cero: los campeones inician débiles y ganan poder progresivamente eliminando súbditos (unidades controladas por la máquina), monstruos de la jungla y campeones enemigos, acumulando oro y experiencia para comprar objetos y subir de nivel.</p>
+        <p>Una partida estándar dura entre 25 y 40 minutos y se decide por una combinación de mecánica individual, coordinación en equipo y control de los objetivos del mapa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="roles" id="roles">
+    <div class="section-head">
+      <h2>Los cinco roles</h2>
+      <p>Cada equipo distribuye a sus cinco jugadores en posiciones con responsabilidades distintas sobre el mapa.</p>
+    </div>
+    <div class="role-grid">
+
+      <div class="role-card">
+        <div class="role-num">01</div>
+        <svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="#e3b155" stroke-width="1.4"><path d="M12 3l3 6 6 1-4.5 4.5L17 21l-5-3-5 3 .5-6.5L3 10l6-1z"/></svg>
+        <h3>Top</h3>
+        <p>Ocupa el carril superior en enfrentamientos individuales. Suele jugar campeones resistentes o capaces de imponerse en duelos aislados.</p>
+        <div class="role-lane">Carril superior</div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-num">02</div>
+        <svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="#e3b155" stroke-width="1.4"><path d="M4 20 C4 12 8 8 12 4 C16 8 20 12 20 20 Z"/></svg>
+        <h3>Jungla</h3>
+        <p>No ocupa un carril fijo: recorre la zona central del mapa eliminando monstruos neutrales y apareciendo para ayudar a los demás carriles.</p>
+        <div class="role-lane">Jungla</div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-num">03</div>
+        <svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="#e3b155" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+        <h3>Mid</h3>
+        <p>Domina el carril central, el más corto del mapa. Suele jugar magos u otros campeones que dependen de acumular poder mágico rápido.</p>
+        <div class="role-lane">Carril central</div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-num">04</div>
+        <svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="#e3b155" stroke-width="1.4"><path d="M4 20l8-16 8 16M8 14h8"/></svg>
+        <h3>ADC / Tirador</h3>
+        <p>Comparte el carril inferior con el soporte. Depende de golpes básicos a distancia y de acumular oro con objetos para volverse decisivo.</p>
+        <div class="role-lane">Carril inferior</div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-num">05</div>
+        <svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="#e3b155" stroke-width="1.4"><path d="M12 21s-7-4.5-7-10a5 5 0 019-3 5 5 0 019 3c0 5.5-7 10-7 10z"/></svg>
+        <h3>Soporte</h3>
+        <p>Acompaña al tirador protegiéndolo, otorga visión con guardianes y facilita jugadas del equipo en lugar de acumular oro para sí mismo.</p>
+        <div class="role-lane">Carril inferior</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="map-section" id="mapa">
+    <div class="map-layout">
+      <div class="map-svg-wrap">
+        <div class="eyebrow">El campo de batalla</div>
+        <h2 style="font-size:clamp(28px,3.4vw,38px); margin-bottom:24px;">La Grieta del Invocador</h2>
+        <p style="color:var(--ink-dim); font-size:15px; max-width:400px; margin-bottom:34px;">El mapa estándar de League of Legends: tres carriles conectados por un río central y flanqueados por dos zonas de jungla simétricas.</p>
+        <svg viewBox="0 0 400 400" width="100%" style="max-width:380px;">
+          <rect x="10" y="10" width="380" height="380" fill="none" stroke="var(--line)" stroke-width="1"/>
+          <path d="M20 380 L380 20" stroke="var(--gold-dim)" stroke-width="2" stroke-dasharray="2 6" opacity="0.6"/>
+          <path d="M30 30 L30 370 L370 370" stroke="var(--gold-dim)" stroke-width="2" stroke-dasharray="2 6" opacity="0.6"/>
+          <path d="M370 30 L30 30 L30 370" stroke="var(--gold-dim)" stroke-width="2" stroke-dasharray="2 6" opacity="0.6"/>
+          <path d="M200 380 C 160 300, 240 260, 200 200 C 160 140, 240 100, 200 20" stroke="var(--river)" stroke-width="3" fill="none" opacity="0.55"/>
+          <circle cx="200" cy="200" r="5" fill="var(--blood)"/>
+          <circle cx="140" cy="260" r="3.5" fill="var(--river)"/>
+          <circle cx="260" cy="140" r="3.5" fill="var(--river)"/>
+          <circle cx="30" cy="370" r="6" fill="var(--gold)"/>
+          <circle cx="370" cy="30" r="6" fill="var(--gold)"/>
+          <text x="34" y="392" font-family="JetBrains Mono" font-size="9" fill="var(--ink-dim)">NEXO AZUL</text>
+          <text x="270" y="24" font-family="JetBrains Mono" font-size="9" fill="var(--ink-dim)">NEXO ROJO</text>
+        </svg>
+      </div>
+
+      <div class="obj-list">
+        <div class="obj-row">
+          <div class="obj-time">SIEMPRE</div>
+          <div><h3>Torres e inhibidores</h3><p>Cada carril tiene torres defensivas que hay que derribar para avanzar. Detrás de las últimas están los inhibidores, cuya destrucción fortalece temporalmente a los súbditos aliados.</p></div>
+        </div>
+        <div class="obj-row">
+          <div class="obj-time">DESDE 5'</div>
+          <div><h3>Heraldo del Abismo</h3><p>Monstruo neutral que aparece en la jungla al inicio de la partida. Al derrotarlo, puede usarse para reventar torres enemigas de un solo golpe.</p></div>
+        </div>
+        <div class="obj-row">
+          <div class="obj-time">DESDE 5'</div>
+          <div><h3>Dragones</h3><p>Otorgan bonificaciones permanentes al equipo que los elimina. Acumular varios del mismo tipo concede un bono elemental adicional.</p></div>
+        </div>
+        <div class="obj-row">
+          <div class="obj-time">DESDE 20'</div>
+          <div><h3>Barón Nashor</h3><p>El objetivo más poderoso del mapa. Fortalece durante varios minutos a todos los súbditos y campeones aliados vivos, facilitando avances decisivos.</p></div>
+        </div>
+        <div class="obj-row">
+          <div class="obj-time">OBJETIVO FINAL</div>
+          <div><h3>Nexo</h3><p>La estructura central de cada base. Destruir el Nexo enemigo termina la partida de inmediato.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ranked" id="ranked">
+    <div class="section-head">
+      <h2>Sistema de clasificación</h2>
+      <p>Fuera de las partidas normales, el modo clasificatorio ubica a cada jugador en una escalera de rangos según su desempeño.</p>
+    </div>
+    <div class="ladder">
+      <div class="rank-row"><span class="rank-idx">01</span><span class="rank-name">Hierro</span><span class="rank-desc">Rango inicial de la escalera competitiva.</span><span class="rank-bar"><i style="width:8%"></i></span></div>
+      <div class="rank-row"><span class="rank-idx">02</span><span class="rank-name">Bronce</span><span class="rank-desc">Aún se están asentando las bases fundamentales del juego.</span><span class="rank-bar"><i style="width:20%"></i></span></div>
+      <div class="rank-row"><span class="rank-idx">03</span><span class="rank-name">Plata</span><span class="rank-desc">El rango más poblado; nivel medio general.</span><span class="rank-bar"><i style="width:35%"></i></span></div>
+      <div class="rank-row"><span class="rank-idx">04</span><span class="rank-name">Oro</span><span class="rank-desc">Mejor lectura de objetivos y del estado de la partida.</span><span class="rank-bar"><i style="width:50%"></i></span></div>
+      <div class="rank-row"><span class="rank-idx">05</span><span class="rank-name">Platino</span><span class="rank-desc">Mecánica individual sólida y más consistencia.</span><span class="rank-bar"><i style="width:63%"></i></span></div>
+      <div class="rank-row"><span class="rank-idx">06</span><span class="rank-name">Esmeralda</span><span class="rank-desc">Rango introducido para separar mejor la franja media-alta.</span><span class="rank-bar"><i style="width:74%"></i></span></div>
+      <div class="rank-row"><span class="rank-idx">07</span><span class="rank-name">Diamante</span><span class="rank-desc">Jugadores de alto nivel con dominio táctico avanzado.</span><span class="rank-bar"><i style="width:85%"></i></span></div>
+      <div class="rank-row"><span class="rank-idx">08</span><span class="rank-name">Maestro</span><span class="rank-desc">Ya no hay divisiones; solo puntos de liga acumulados.</span><span class="rank-bar"><i style="width:93%"></i></span></div>
+      <div class="rank-row"><span class="rank-idx">09</span><span class="rank-name">Gran Maestro</span><span class="rank-desc">Un escalón reservado a un grupo muy reducido por región.</span><span class="rank-bar"><i style="width:97%"></i></span></div>
+      <div class="rank-row"><span class="rank-idx">10</span><span class="rank-name">Retador</span><span class="rank-desc">El rango más alto: los mejores jugadores de cada región.</span><span class="rank-bar"><i style="width:100%"></i></span></div>
+    </div>
+  </section>
+
+  <section class="facts" id="datos">
+    <div class="eyebrow">Contexto</div>
+    <h2 style="font-size:clamp(28px,3.6vw,40px); max-width:560px;">Un poco de historia y escena competitiva</h2>
+    <div class="fact-grid">
+      <div class="fact-card">
+        <b>Origen</b>
+        <p>Riot Games lanzó League of Legends en octubre de 2009, inspirado en el mod de Warcraft III "Defense of the Ancients".</p>
+      </div>
+      <div class="fact-card">
+        <b>Modelo de negocio</b>
+        <p>Es un juego gratuito sostenido mediante la venta de cosméticos y contenido opcional que no otorga ventajas de juego.</p>
+      </div>
+      <div class="fact-card">
+        <b>Esports</b>
+        <p>El Campeonato Mundial ("Worlds") reúne cada año a los mejores equipos de distintas regiones en un torneo con audiencia global.</p>
+      </div>
+      <div class="fact-card">
+        <b>Universo narrativo</b>
+        <p>Los campeones forman parte de Runeterra, un mundo compartido con historias, regiones y conflictos propios más allá de la partida.</p>
+      </div>
+      <div class="fact-card">
+        <b>Otros modos</b>
+        <p>Además de la Grieta del Invocador existen modos alternos, como ARAM en un mapa lineal más corto centrado en el combate constante.</p>
+      </div>
+      <div class="fact-card">
+        <b>Curva de aprendizaje</b>
+        <p>La gran cantidad de campeones, objetos y matices estratégicos hace que dominar el juego sea un proceso gradual y de largo plazo.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Guía informativa no oficial · elaborada con fines educativos</span>
+  <span>League of Legends es una marca de Riot Games, Inc.</span>
+</footer>
+
+</body>
+</html>
